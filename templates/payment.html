@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Chandrapala's Merch</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="payment-page">
+
+<nav>
+    <a href="/" class="logo">CHANDRAPALA<span>.</span></a>
+    <a href="/" class="back-link">← CONTINUE SHOPPING</a>
+</nav>
+
+<main class="payment-container">
+
+    <header class="payment-heading">
+        <p class="eyebrow">ALMOST YOURS</p>
+        <h1>CHECKOUT.</h1>
+        <p>Complete your order and enjoy your New Year shopping.</p>
+    </header>
+
+    <div class="checkout-layout">
+
+        <!-- PAYMENT -->
+
+        <section class="payment-card">
+
+            <p class="eyebrow">01 — PAYMENT DETAILS</p>
+            <h2>Card information</h2>
+
+            <form id="payment-form" novalidate>
+
+                <label for="card-number">CARD NUMBER</label>
+
+                <input
+                    id="card-number"
+                    name="card_number"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="23"
+                    placeholder="0000 0000 0000 0000"
+                    required
+                >
+
+                <div class="input-row">
+
+                    <div>
+                        <label for="expiry">EXPIRY DATE</label>
+
+                        <input
+                            id="expiry"
+                            name="expiry"
+                            type="text"
+                            placeholder="MM/YY"
+                            maxlength="5"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="cvv">CVV</label>
+
+                        <input
+                            id="cvv"
+                            name="cvv"
+                            type="password"
+                            inputmode="numeric"
+                            maxlength="4"
+                            placeholder="•••"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="validate-button"
+                    class="primary-btn full-btn"
+                >
+                    VALIDATE CARD ↗
+                </button>
+
+            </form>
+
+            <div id="card-message" class="status-message">
+                Enter your payment details to continue.
+            </div>
+
+            <div id="card-success" class="card-validated">
+                ✓ CARD NUMBER VALIDATED
+            </div>
+
+        </section>
+
+
+        <!-- DISCOUNT -->
+
+        <section class="discount-card">
+
+            <p class="eyebrow">02 —  DISCOUNT</p>
+
+            <h2>Got a discount code?</h2>
+
+            <p class="discount-description">
+                <!-- Enter the promotional code advertised on our homepage.
+                Unlock your New Year discount. -->
+            </p>
+
+            <div class="coupon-entry">
+
+                <input
+                    id="coupon"
+                    type="text"
+                    placeholder="Enter promo code"
+                    autocomplete="off"
+                >
+
+                <button
+                    id="apply-button"
+                    type="button"
+                    disabled
+                >
+                    APPLY
+                </button>
+
+            </div>
+
+            <div id="coupon-message" class="status-message">
+                Validate your card before applying a coupon.
+            </div>
+
+            <div class="discount-display">
+
+                <div class="discount-heading">
+                    <span>YOUR DISCOUNT</span>
+                    <strong id="discount">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress" class="progress-fill"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- ORDER SUMMARY -->
+
+    <section class="order-summary">
+
+        <div class="summary-heading">
+            <p class="eyebrow">03 — ORDER SUMMARY</p>
+            <h2>Your selection</h2>
+        </div>
+
+        <div id="order-items">
+            Loading your merchandise...
+        </div>
+
+        <div class="summary-total">
+            <span>Subtotal</span>
+            <strong id="subtotal">$0.00</strong>
+        </div>
+
+        <div class="summary-total">
+            <span>Discount</span>
+            <strong id="discount-amount">$0.00</strong>
+        </div>
+
+        <div class="summary-total final-total">
+            <span>Total</span>
+            <strong id="final-total">$0.00</strong>
+        </div>
+
+        <button
+            id="checkout-button"
+            class="primary-btn full-btn"
+            type="button"
+            disabled
+        >
+            COMPLETE PURCHASE ↗
+        </button>
+
+        <div id="checkout-message" class="checkout-message"></div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <a href="/" class="logo">CHANDRAPALA<span>.</span></a>
+    <p>© 2027 CHANDRAPALA'S MERCH</p>
+</footer>
+
+
+<script src="{{ url_for('static', filename='payment.js') }}" defer></script>
+
+</body>
+</html>

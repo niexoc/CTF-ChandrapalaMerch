@@ -1,0 +1,17 @@
+
+services:
+  chandrapalas-merch:
+    build: .
+    container_name: chandrapalas-merch
+    ports:
+      - "5000:5000"
+    environment:
+      FLAG: "LEGION{racing_race_condition}"
+      SECRET_KEY: "74365479878569553317238499478025"
+      DATABASE: "/app/data/store.db"
+    volumes:
+      - merch-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  merch-data:

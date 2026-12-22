@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chandrapala's Merch</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- PROMOTIONAL BANNER -->
+
+    <div class="announcement">
+        NEW YEAR OFFER — GET 10% OFF WITH
+        <strong>10OFF27</strong>
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="/" class="logo">
+            CHANDRAPALA<span>.</span>
+        </a>
+
+        <div class="nav-cart">
+            BAG (<span id="cart-count">0</span>)
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                THE 2027 COLLECTION
+            </p>
+
+            <h1>
+                NOT MADE<br>
+                TO <span>BLEND IN.</span>
+            </h1>
+
+            <p>
+                Everyday essentials. Extraordinary identity.<br>
+                Discover the official Chandrapala collection.
+            </p>
+
+            <a href="#products" class="primary-btn">
+                SHOP COLLECTION ↗
+            </a>
+
+        </div>
+
+
+        <div class="hero-art">
+
+            <div class="hero-circle">
+                <span>CP</span>
+            </div>
+
+            <div class="hero-label">
+                CHANDRAPALA<br>
+                ORIGINALS — 2027
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MERCHANDISE -->
+
+    <section id="products" class="products-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    MADE FOR EVERY DAY
+                </p>
+
+                <h2>THE MERCH.</h2>
+
+            </div>
+
+            <span>01 — 03</span>
+
+        </div>
+
+
+        <div class="products">
+
+            {% for product in products %}
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        class="product-photo"
+                        src="{{ product.image }}"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                    >
+
+                    <span class="product-tag">
+                        ORIGINAL COLLECTION
+                    </span>
+
+                </div>
+
+
+                <div class="product-details">
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>{{ product.description }}</p>
+
+
+                    <div class="product-bottom">
+
+                        <strong>
+                            ${{ "%.2f"|format(product.price) }}
+                        </strong>
+
+                        <button
+                            onclick="addToCart({{ product.id }})">
+
+                            ADD TO BAG +
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- STICKY CART BAR -->
+
+    <div class="cart-bar">
+
+        <div>
+
+            <strong>YOUR BAG</strong>
+
+            <span id="cart-summary">
+                0 items
+            </span>
+
+        </div>
+
+
+        <button
+            id="purchase-button"
+            onclick="purchase()"
+            disabled>
+
+            PURCHASE ↗
+
+        </button>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div id="toast" class="toast"></div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="/" class="logo">
+            CHANDRAPALA<span>.</span>
+        </a>
+
+        <p>
+            MADE WITH PURPOSE. WORN WITH PRIDE.
+        </p>
+
+        <p>
+            © 2027 CHANDRAPALA'S MERCH
+        </p>
+
+    </footer>
+
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
